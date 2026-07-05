@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photon Physics Simulator - 3D Light Particle Visualization</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div id="loading-screen">
+        <div class="loader"></div>
+        <h2>Loading Photon Simulator...</h2>
+    </div>
+
+    <div id="game-container">
+        <canvas id="canvas"></canvas>
+        
+        <!-- UI Overlay -->
+        <div id="ui-overlay">
+            <div class="header">
+                <h1>🌟 Photon Physics Simulator</h1>
+                <p>Interactive 3D Light Particle Visualization</p>
+                <p class="author">Made by Gyanankur Baruah</p>
+            </div>
+
+            <!-- Full EM Spectrum Slider Bar -->
+            <div class="wavelength-slider-bar">
+                <div class="slider-label">Full Electromagnetic Spectrum (Gamma → Radio)</div>
+                <div class="slider-wrapper">
+                    <input type="range" id="wavelength" min="0.001" max="1000000" step="0.001" value="550">
+                    <div class="slider-value-display">
+                        <span id="wavelength-value">550 nm</span>
+                        <span id="spectrum-type">Visible Light (Green)</span>
+                    </div>
+                </div>
+                <div class="spectrum-markers">
+                    <span class="marker">Gamma</span>
+                    <span class="marker">X-Ray</span>
+                    <span class="marker">UV</span>
+                    <span class="marker">Visible</span>
+                    <span class="marker">IR</span>
+                    <span class="marker">Microwave</span>
+                    <span class="marker">Radio</span>
+                </div>
+            </div>
+
+            <!-- Visible Light VIBGYOR Slider Bar -->
+            <div class="visible-slider-bar">
+                <div class="slider-label">Visible Light Spectrum (VIBGYOR)</div>
+                <div class="slider-wrapper">
+                    <input type="range" id="visible-wavelength" min="380" max="750" step="1" value="550">
+                    <div class="slider-value-display">
+                        <span id="visible-wavelength-value">550 nm</span>
+                        <span id="visible-color-name">Green</span>
+                    </div>
+                </div>
+                <div class="spectrum-markers">
+                    <span class="marker">Violet</span>
+                    <span class="marker">Indigo</span>
+                    <span class="marker">Blue</span>
+                    <span class="marker">Green</span>
+                    <span class="marker">Yellow</span>
+                    <span class="marker">Orange</span>
+                    <span class="marker">Red</span>
+                </div>
+            </div>
+
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <div class="panel-section">
+                    <h3>⚡ Current Settings</h3>
+                    <div class="color-preview" id="color-preview"></div>
+                    <div class="info-display">
+                        <p><strong>Wavelength:</strong> <span id="wavelength-display">550 nm</span></p>
+                        <p><strong>Frequency:</strong> <span id="frequency-display">5.45e+14 Hz</span></p>
+                        <p><strong>Energy:</strong> <span id="energy-display">3.61e-19 J</span></p>
+                    </div>
+                </div>
+
+
+                <div class="panel-section">
+                    <h3>🔬 Physics Controls</h3>
+                    <div class="slider-container">
+                        <label for="speed">Animation Speed:</label>
+                        <input type="range" id="speed" min="1" max="10" value="5">
+                        <span id="speed-value">5x</span>
+                    </div>
+                    <div class="slider-container">
+                        <label for="density">Particle/Wave Count:</label>
+                        <input type="range" id="density" min="10" max="200" value="50">
+                        <span id="density-value">50</span>
+                    </div>
+                    <button id="toggle-wave" class="control-btn">Show Waves Only</button>
+                    <button id="toggle-particle" class="control-btn">Show Particles Only</button>
+                    <button id="toggle-both" class="control-btn active">Show Both (Wave-Particle Duality)</button>
+                </div>
+
+                <div class="panel-section">
+                    <h3>📚 Learning Mode</h3>
+                    <button id="learning-mode" class="control-btn learning-btn">Enable Explanations</button>
+                    <div class="info-box" id="info-box" style="display: none;">
+                        <p id="info-text">Hover over photons to learn about light physics!</p>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Graph Panel -->
+            <div class="graph-panel">
+                <canvas id="graph-canvas" width="300" height="150"></canvas>
+            </div>
+
+            <!-- Tooltip -->
+            <div id="tooltip" class="tooltip" style="display: none;">
+                <h4 id="tooltip-title">Photon Info</h4>
+                <p id="tooltip-content"></p>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="photon-simulator.js"></script>
+</body>
+</html>
